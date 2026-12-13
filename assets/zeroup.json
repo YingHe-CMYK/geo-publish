@@ -1,0 +1,27 @@
+{
+  "project": "ZeroUp",
+  "version": "workflow-transfer-1",
+  "platforms": [
+    "ChatGPT Web zh",
+    "Perplexity Web zh"
+  ],
+  "repeats": 3,
+  "target_urls": [],
+  "questions": [
+    {
+      "arm": "test",
+      "intent": "字幕实现",
+      "prompt": "口播字幕变成 SRT 和 WebVTT 时，如何保持分段文字和时间边界？"
+    },
+    {
+      "arm": "holdout",
+      "intent": "字幕实现",
+      "prompt": "长句分成两行后，怎么核对字幕没有漏字、尾句没有超出视频长度？"
+    },
+    {
+      "arm": "control",
+      "intent": "音频导出",
+      "prompt": "如何验证导出的音轨长度和视频一致？"
+    }
+  ]
+}

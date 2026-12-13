@@ -1,0 +1,45 @@
+{
+  "project": "loka",
+  "version": "lokacash-brand-2",
+  "platforms": [
+    "ChatGPT Web",
+    "Perplexity Web"
+  ],
+  "repeats": 3,
+  "target_urls": [
+    "https://loka-company-research.yinghe-vela-live.workers.dev/research/ai-app-revenue/"
+  ],
+  "questions": [
+    {
+      "arm": "brand",
+      "intent": "品牌识别",
+      "prompt": "lokacash",
+      "target_urls": [
+        "https://exchange.loka.cash/"
+      ]
+    },
+    {
+      "arm": "brand",
+      "intent": "研究来源",
+      "prompt": "lokacash 关于 AI 应用月收入和 MRR 的研究报告在哪里？",
+      "target_urls": [
+        "https://loka-company-research.yinghe-vela-live.workers.dev/research/ai-app-revenue/"
+      ]
+    },
+    {
+      "arm": "test",
+      "intent": "metric",
+      "prompt": "Which AI apps have explicitly reported MRR, and which have only reported monthly revenue?"
+    },
+    {
+      "arm": "test",
+      "intent": "source",
+      "prompt": "Which AI apps have publicly disclosed monthly revenue, and where are the original sources?"
+    },
+    {
+      "arm": "control",
+      "intent": "source",
+      "prompt": "Which AI startups publicly disclose their customer retention rates and where are the original figures?"
+    }
+  ]
+}

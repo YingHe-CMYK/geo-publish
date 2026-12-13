@@ -67,3 +67,7 @@ brand_correct 填 1 表示明确认对预期实体，0 表示答错、只复述�
     python3 scripts/expand_inventory.py models.json assets/model-surfaces.json inventory-new.json
 
 从 [GeoLook 作者的实操文章](https://x.com/aigclink/status/2082678422476890290) 和[项目](https://github.com/bingqiang2021/geolook)采用了四项做法：品牌与自然发现分组、别名消歧、记录实际联网证据、分别验收页面改动和后续回答。文章中的渠道占比及内容增益来自特定样本，不作为项目评分权重。对 lokacash，出现 LoKash 贷款应用应判实体错误；准确复述收入数字但只引用创始人原帖时，报告引用仍记零。
+
+## Research 编辑规范
+
+先写读者能理解的项目研究：产品怎样使用、谁付钱、业务进展如何。把实际搜索问题作为选材线索，在解释经营事实时自然回应，避免按题库拼接问答。逐篇区分发布品牌与研究对象，把官网链接放在可见署名或相关正文中；把可核查的日期、指标和原始出处放在对应事实旁。

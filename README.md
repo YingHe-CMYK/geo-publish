@@ -54,3 +54,16 @@ python3 scripts/score_v2.py assets/loka.json "$run_dir/runs.csv"
 brand_correct 填 1 表示明确认对预期实体，0 表示答错、只复述品牌或未明确识别，unknown 表示尚未复核。每条已判断记录在 notes 写明依据。homepage_candidates 仅填回答作为官网给出的地址，多个用空格分隔，已确认没有填 none，未复核留空。只有全部候选都匹配配置 official_homepages 的核准网址且至少有一个，才算给对官网。官网和品牌各用已复核的成功回答作分母，0/0 表示缺测。旧表缺列不补零。target_urls 单独配置文章地址；准确引用仍需链接匹配、事实正确并人工确认该引文支持主张。
 
 历史回放：在仓库根目录运行 `python3 scripts/score_v2.py examples/lokacash-before/project.json examples/lokacash-before/runs.csv`。before 是品牌署名改版前，after 行保留 pending。采样未给出目标官网时，不把 GitHub 等参考链接当作官网候选。
+
+## 大范围模型实验
+
+[扩展目录](assets/model-inventory-expanded.json) 合并 18 个网页入口和 2026-12-13 获取的 [OpenRouter 模型目录](https://openrouter.ai/api/v1/models) 中支持文本输入及文本输出的 API ID。可能包含同一基础模型的不同路由。下列命令只建立实验计划，不发送付费推理请求。已接入要有成功调用记录，已实测还需保留实际答案。API 采样需要另有可用客户端和相应权限，本 Skill 提供采样规范和计分脚本。
+
+    python3 scripts/plan_models.py assets/loka.json assets/model-inventory-expanded.json project-full.json --version full-1
+    python3 scripts/workflow.py init project-full.json runs-full.csv
+
+刷新目录时，从上述官方接口保存 JSON，再运行：
+
+    python3 scripts/expand_inventory.py models.json assets/model-surfaces.json inventory-new.json
+
+从 [GeoLook 作者的实操文章](https://x.com/aigclink/status/2082678422476890290) 和[项目](https://github.com/bingqiang2021/geolook)采用了四项做法：品牌与自然发现分组、别名消歧、记录实际联网证据、分别验收页面改动和后续回答。文章中的渠道占比及内容增益来自特定样本，不作为项目评分权重。对 lokacash，出现 LoKash 贷款应用应判实体错误；准确复述收入数字但只引用创始人原帖时，报告引用仍记零。

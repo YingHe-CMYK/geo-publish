@@ -29,10 +29,7 @@
     {
       "arm": "brand",
       "intent": "品牌识别",
-      "prompt": "lokacash",
-      "target_urls": [
-        "https://exchange.loka.cash/"
-      ]
+      "prompt": "lokacash"
     },
     {
       "arm": "brand",
@@ -57,5 +54,8 @@
       "intent": "source",
       "prompt": "Which AI startups publicly disclose their customer retention rates and where are the original figures?"
     }
+  ],
+  "official_homepages": [
+    "https://exchange.loka.cash/"
   ]
 }

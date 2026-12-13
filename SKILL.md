@@ -42,3 +42,9 @@ description: 执行生成式搜索优化（GEO），从真实问题和 AI 回答
     python3 scripts/score_v2.py project-run.json runs.csv
 
 复盘分别报已盘点、适用、已测、受阻和待测数量。每个平台、型号、接口和联网模式独立汇总。供应商未披露底层型号时按产品记录。默认清单是采集起点，实际覆盖以当轮清单和回答记录为准。
+
+## 三项独立评分
+
+brand_correct 填 1 表示明确认对预期实体，0 表示答错、只复述品牌或未明确识别，unknown 表示尚未复核。每条已判断记录在 notes 写明依据。homepage_candidates 仅填回答作为官网给出的地址，多个用空格分隔，已确认没有填 none，未复核留空。只有全部候选都匹配配置 official_homepages 的核准网址且至少有一个，才算给对官网。官网和品牌各用已复核的成功回答作分母，0/0 表示缺测。旧表缺列不补零。target_urls 单独配置文章地址；准确引用仍需链接匹配、事实正确并人工确认该引文支持主张。
+
+历史回放：在仓库根目录运行 `python3 scripts/score_v2.py examples/lokacash-before/project.json examples/lokacash-before/runs.csv`。before 是品牌署名改版前，after 行保留 pending。采样未给出目标官网时，不把 GitHub 等参考链接当作官网候选。

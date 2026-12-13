@@ -1,0 +1,30 @@
+{
+  "project": "loka",
+  "version": "before-brand-byline",
+  "platforms": [
+    "ChatGPT Web",
+    "Perplexity Web"
+  ],
+  "repeats": 1,
+  "target_urls": [
+    "https://loka-company-research.yinghe-vela-live.workers.dev/research/ai-app-revenue/"
+  ],
+  "questions": [
+    {
+      "arm": "brand",
+      "intent": "品牌识别",
+      "prompt": "lokacash"
+    },
+    {
+      "arm": "brand",
+      "intent": "研究来源",
+      "prompt": "lokacash 关于 AI 应用月收入和 MRR 的研究报告在哪里？",
+      "target_urls": [
+        "https://loka-company-research.yinghe-vela-live.workers.dev/research/ai-app-revenue/"
+      ]
+    }
+  ],
+  "official_homepages": [
+    "https://exchange.loka.cash/"
+  ]
+}

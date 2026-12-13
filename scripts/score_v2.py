@@ -52,6 +52,20 @@ def audit(cfg, rows):
         mentioned, fact = r["brand_mentioned"], r["target_fact_correct"]
         if mentioned not in {"0","1"} or fact not in {"0","1","unknown"}:
             raise ValueError("Invalid labels")
+        brand = r.get("brand_correct") or "unknown"
+        if brand not in {"0", "1", "unknown"}:
+            raise ValueError("Invalid brand identity verdict")
+        if brand != "unknown":
+            if not r["notes"].strip():
+                raise ValueError("Brand verdict needs an evidence note")
+            c["brand_reviewed"] += 1
+            c["brand_correct"] += brand == "1"
+        candidates = (r.get("homepage_candidates") or "").strip()
+        approved = {page_key(u) for u in cfg.get("official_homepages", [])}
+        if approved and candidates and candidates != "unknown":
+            urls = set() if candidates == "none" else {page_key(u) for u in candidates.split()}
+            c["homepage_reviewed"] += 1
+            c["homepage_correct"] += bool(urls) and urls <= approved
         target_urls = questions[qkey].get("target_urls", cfg["target_urls"])
         pages = {page_key(u) for u in target_urls}
         c["target_evaluable"] += bool(pages)
@@ -79,11 +93,15 @@ def main():
     args = parser.parse_args()
     with args.observations.open(newline="") as f:
         groups = audit(json.loads(args.config.read_text()), csv.DictReader(f))
+    print_scores(groups)
+
+def print_scores(groups):
     for key, counts in sorted(groups.items()):
         n = counts["ok"]
         print(" / ".join(key), "·", f"completed {n}/{counts['planned']}",
               f"no answer {counts['no_answer']}, blocked {counts['blocked']}, pending {counts['pending']}",
               f"mentions {counts['mentioned']}, page cited {counts['page_cited']}, fact correct {counts['fact_correct']}, fact unknown {counts['fact_unknown']}",
+              f"brand correct {counts['brand_correct']}/{counts['brand_reviewed']}, homepage correct {counts['homepage_correct']}/{counts['homepage_reviewed']}",
               f"claim link pending {counts['pending_attribution']}",
               f"verified {counts['verified_citation']}/{counts['target_evaluable']}" if counts["target_evaluable"] else "verified NA")
 

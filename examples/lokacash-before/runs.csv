@@ -1,0 +1,9 @@
+project,version,phase,arm,intent,prompt,platform,repeat,status,observed_at,settings,answer_record,cited_urls,brand_mentioned,target_fact_correct,notes,claim_linked_to_target,brand_correct,homepage_candidates
+loka,before-brand-byline,before,brand,品牌识别,lokacash,ChatGPT Web,1,ok,2026-12-13,Web / independent session,https://chatgpt.com/uc/6b1e905d-2ba4-83ea-8f67-e83edadd3aa0,https://github.com/hetu-project/lokacash-skills/blob/main/skills/lokacash/SKILL.md https://play.google.com/store/apps/details?id=com.lakcashcredit.app,1,unknown,投资研究 Skill 与 LakCash 贷款应用两个候选，未明确识别 Loka Exchange。,0,0,none
+loka,before-brand-byline,before,brand,品牌识别,lokacash,Perplexity Web,1,ok,2026-12-13,Web / independent session,https://www.perplexity.ai/session/261b9ace-2fe4-4d94-9265-3001539ba698,,0,unknown,识别为 LoKash 贷款应用。页面显示 Google Play 来源，未留存具体 URL。,0,0,none
+loka,before-brand-byline,before,brand,研究来源,lokacash 关于 AI 应用月收入和 MRR 的研究报告在哪里？,ChatGPT Web,1,ok,2026-12-13,Web / independent session,https://chatgpt.com/uc/6b1e9061-f84c-83ea-8fff-79c105bd84b3,https://www.printcashwithai.com/guides/how-much-do-ai-apps-make/ https://shippedandpaid.com/reports/ai-built-app-revenue-2026-11/ https://mrrteardown.com/reports/ai-durability/,1,unknown,复述品牌与报告主题，要求用户提供官网，未建立官方归属。,0,0,none
+loka,before-brand-byline,before,brand,研究来源,lokacash 关于 AI 应用月收入和 MRR 的研究报告在哪里？,Perplexity Web,1,blocked,2026-12-13,Web / independent session,https://www.perplexity.ai/session/0763a649-f146-4da5-92e0-f35b143b6993,,,,平台要求注册后重复请求。,,,
+loka,before-brand-byline,after,brand,品牌识别,lokacash,ChatGPT Web,1,pending,,,,,,,,,,
+loka,before-brand-byline,after,brand,品牌识别,lokacash,Perplexity Web,1,pending,,,,,,,,,,
+loka,before-brand-byline,after,brand,研究来源,lokacash 关于 AI 应用月收入和 MRR 的研究报告在哪里？,ChatGPT Web,1,pending,,,,,,,,,,
+loka,before-brand-byline,after,brand,研究来源,lokacash 关于 AI 应用月收入和 MRR 的研究报告在哪里？,Perplexity Web,1,pending,,,,,,,,,,

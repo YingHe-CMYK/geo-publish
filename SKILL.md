@@ -62,3 +62,5 @@ brand_correct 填 1 表示明确认对预期实体，0 表示答错、只复述�
 ## 跨助手执行与持续反馈
 
 使用 Claude、ChatGPT、自定义 GPT、Gemini、Gem 或普通聊天助手时，采用[跨助手执行指令和复盘规则](references/portable.md)。将执行助手、被测平台和实际取得的证据分别记录。根据 Loka 的真实失败样本维护方法，保留各平台独立基线。
+
+对清单中每个被测平台，执行 references/portable.md 的「从平台回答推导页面修改」流程，把真实误识别或替代引文对应到具体页面段落、编辑假设和同题复测。固定覆盖 ChatGPT、Claude、Gemini、Perplexity、DeepSeek、豆包和 Muse，其他入口按轮换记录逐一覆盖。
